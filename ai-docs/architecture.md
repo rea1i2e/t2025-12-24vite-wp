@@ -1388,11 +1388,10 @@ dist/            # ビルド成果物
 | `func-modify-youtube-oembed.php` | YouTube埋め込み時のパラメータ調整 |
 | `func-nav-items.php` | ナビメニューを一元管理 |
 | `func-new-post.php` | 投稿が指定した日数以内であるか判定 |
-| `func-no-auto-generate.php` | 意図せず自動生成されるページの表示を防ぐ（404エラーにする） |
 | `func-page-editor.php` | 固定ページの本文エディタ表示制御（本文を使わないテンプレートでエディタを非表示） |
 | `func-posts-ajax-load-more.php` | アーカイブページの「もっと見る」Ajax読み込み機能 |
 | `func-recaptcha.php` | 必要なページでのみreCAPTCHAスクリプトを読み込む |
-| `func-security.php` | セキュリティ対策（WordPressバージョン情報の削除） |
+| `func-security.php` | セキュリティ対策（`wp_generator` 削除・ユーザー名が漏れる4経路の遮断） |
 | `func-set-posttype-post.php` | デフォルト投稿（post）のラベル変更。冒頭定数 `TY_POST_LABEL_NAME` / `TY_POST_HIDE_CATEGORY_UI` / `TY_POST_HIDE_TAG_UI` |
 | `func-set-posttype-works.php` | カスタム投稿タイプ「works」の設定 |
 | `func-thumbnail.php` | サムネイル画像の表示とデータ取得関数 |
