@@ -867,7 +867,7 @@ GitHub Actions で FTP 経由の自動デプロイを行う。**ブランチ役�
 
 ## 概要
 
-- **develop／main 分離**: テストは `develop` → `deploy.yml`（リポジトリ Secrets `FTP_*`）。本番は `main` → `deploy-production.yml`（Environment `production` の `PROD_FTP_*`。テスト用へフォールバックしない）
+- **ブランチ**: テンプレ本体は `main` のみ。案件は develop／main 分離（テストは `develop` → `deploy.yml`、本番は `main` → `deploy-production.yml`。`PROD_FTP_*` はテスト用へフォールバックしない）。正本 [`git-branch-and-deploy.md`](git-branch-and-deploy.md)
 - **デプロイ先**: FTPサーバー（**テーマディレクトリのみ**）
 - **デプロイ対象**: ビルド成果物（`dist/`、`*.php`、`style.css` など）
 - **本番直書きガード**: 転送前に `scripts/check-prod-deploy-drift.mjs`。初回は `bootstrap_baseline`。ローカルは `npm run test:prod-deploy-drift`

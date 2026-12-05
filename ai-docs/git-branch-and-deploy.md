@@ -2,16 +2,23 @@
 
 `t2025-12-24vite-wp` の既定。案件複製後は URL・Secrets を案件側で埋める。
 
-**develop／main 分離**。
+## テンプレ本体と案件
+
+| 対象 | 正本ブランチ | 運用 |
+|------|-------------|------|
+| **テンプレ本体**（このリポ） | **`main` のみ** | `develop` は置かない（遅れの二重管理を避ける）。作業ブランチ → PR → `main` |
+| **案件リポ** | develop／main 分離 | 複製直後に `git branch develop main`（または同等）で `develop` を切り、下表の流れで使う |
+
+workflow（`deploy.yml` / `deploy-production.yml`）のトリガー契約は案件向けとして残す。
 
 - テスト: **`develop` push** → `deploy.yml` がテーマを FTP（リポジトリ Secrets `FTP_*`）
 - 本番: **`main` push** → `deploy-production.yml` がテーマを FTP（Environment `production` の `PROD_FTP_*`）
 
-承認待ちは無い（GitHub Free private）。`main` に入ったテーマ変更は Secrets が揃っていれば本番へ出る。テストへは出ない。
+承認待ちは無い（GitHub Free private）。案件で `main` に入ったテーマ変更は Secrets が揃っていれば本番へ出る。テストへは出ない。
 
 Secrets は手元の `.env.deploy`（gitignore）を `scripts/setup-secrets.sh` で登録する。値はリポとチャットに書かない。`env.deploy.example` が項目の正本。
 
-## ブランチの役割
+## 案件でのブランチの役割
 
 | ブランチ | 役割 | 環境との同期 |
 |----------|------|----------------|
@@ -19,7 +26,12 @@ Secrets は手元の `.env.deploy`（gitignore）を `scripts/setup-secrets.sh` 
 | `develop` | テスト取り込み先 | **テスト**（`deploy.yml`） |
 | `main` | 本番取り込み先 | **本番**（`deploy-production.yml`） |
 
-## 作業の流れ
+## テンプレ本体での作業の流れ
+
+1. 作業ブランチで実装 → PR → `main`
+2. テンプレでは通常、テスト／本番 FTP は使わない（ホスト Secrets は案件側）
+
+## 案件での作業の流れ
 
 1. 作業ブランチで実装 → PR → `develop`
 2. `develop` へマージされると `deploy.yml` がテスト FTP
@@ -27,7 +39,7 @@ Secrets は手元の `.env.deploy`（gitignore）を `scripts/setup-secrets.sh` 
 4. `main` へマージされ、テーマ対象の変更なら `deploy-production.yml` が本番 FTP
 5. 文書・レビュー画像・workflow だけの変更は、本番 FTP をスキップする（paths-filter）
 
-`main` へ直接 push／直接 PR しない（緊急時を除く）。
+案件では `main` へ直接 push／直接 PR しない（緊急時を除く）。
 
 ## 本番のゲート
 

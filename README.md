@@ -13,11 +13,11 @@
 
 - **開発**: WordPress で表示しつつ、CSS/JS は Vite dev server（HMR）を参照
 - **本番**: `npm run build` で `dist/` を生成し、WordPress 側で読み込み
-- **自動デプロイ**: GitHub Actions で FTP 経由の自動デプロイに対応（**develop／main 分離**）
+- **自動デプロイ**: GitHub Actions で FTP 経由の自動デプロイに対応（**案件は develop／main 分離。テンプレ本体は main のみ**）
 
 ### ブランチとデプロイ
 
-詳細は [`ai-docs/git-branch-and-deploy.md`](ai-docs/git-branch-and-deploy.md)。
+詳細は [`ai-docs/git-branch-and-deploy.md`](ai-docs/git-branch-and-deploy.md)。テンプレ本体は `main` のみ（`develop` は置かない）。下表は**案件**向け。
 
 | ブランチ | workflow | 環境 |
 |----------|----------|------|
