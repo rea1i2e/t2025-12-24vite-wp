@@ -1,0 +1,38 @@
+# Dependabot PR 作成時に @rea1i2e をメンションし、レビュー依頼する。
+# dependabot.yml の reviewers は廃止済み。assignees と併用する。
+name: dependabot-mention
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  mention:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mention and request review
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const login = 'rea1i2e';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.name,
+              issue_number: context.issue.number,
+              body: `@${login} Dependabot のセキュリティ更新です。確認をお願いします。`,
+            });
+            try {
+              await github.rest.pulls.requestReviewers({
+                owner: context.repo.owner,
+                repo: context.repo.name,
+                pull_number: context.issue.number,
+                reviewers: [login],
+              });
+            } catch (error) {
+              core.warning(`review request skipped: ${error.message}`);
+            }
