@@ -35,6 +35,7 @@
  */
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 // デフォルト値を設定
 $default_args = [

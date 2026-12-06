@@ -507,6 +507,12 @@ dist/ から実際のファイルを enqueue
 
 - **型宣言を付与する**（`declare(strict_types=1);` を使用）
 
+### ABSPATH（直実行防止）
+
+- テーマの PHP（`scripts/` 除く。`components-demo/`・`tools/` 含む）は、`declare(strict_types=1);` の**次の行**（空行可）に `defined('ABSPATH') || exit;` を置く。declare が無いファイル（`header.php` / `footer.php` 等）は先頭付近に同 1 行。
+- `declare` より前に置くとサイト全体が止まる。
+- `npm run check:conventions`（`scripts/check-conventions.mjs`）が無いと fail する。
+
 ### `components/` のマークアップとデータ
 
 固定ページセクション等を `components/*.php` に切り出すときの**中身の書き方**（固定コピーは HTML 直書き、繰り返しだけ配列、配列は `foreach` 直前、エスケープの住み分け）は、ナレッジ [`{ナレッジ}/wiki/coding-php.md`] の **「データ取得とテンプレート」** を正本とする。コンポーネント化そのもののトレードオフは同 wiki の [`{ナレッジ}/wiki/wordpress-php-templates-component-vs-inline-tradeoff.md`]。

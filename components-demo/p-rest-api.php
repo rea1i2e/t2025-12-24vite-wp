@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 /**
  * 他サイト（WordPress）の REST API から投稿を取得し、日付とタイトルを表示するデモ。
  *

@@ -1,4 +1,7 @@
-<?php get_header(); ?>
+<?php
+defined('ABSPATH') || exit;
+get_header();
+?>
 <main class="p-main-sub">
   <section class="p-404" id="404">
     <div class="p-404__inner l-inner">

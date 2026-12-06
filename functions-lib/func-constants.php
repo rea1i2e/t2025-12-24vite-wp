@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 /**
  * 注意: ここで定義した値をテンプレートに出力するときは、必ず用途に合ったエスケープを行うこと（XSS 対策）。

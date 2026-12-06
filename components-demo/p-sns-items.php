@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 $sns_items = [
   [
     'url' => SNS_FACEBOOK_URL,

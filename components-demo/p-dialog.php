@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 $dialogs = [
   [
     'title' => "一つ目のモーダルコンテンツ",

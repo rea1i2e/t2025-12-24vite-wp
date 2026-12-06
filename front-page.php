@@ -1,4 +1,7 @@
-<?php get_header(); ?>
+<?php
+defined('ABSPATH') || exit;
+get_header();
+?>
 <main class="p-main-top">
   <?php get_template_part('components/top-mv'); ?>
   <?php get_template_part('components-demo/top-news'); ?>

@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 get_header();
 get_template_part('components/sub-mv', null, [
   'title_ja' => get_the_title(),

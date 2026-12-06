@@ -1,4 +1,7 @@
-<?php get_header(); ?>
+<?php
+defined('ABSPATH') || exit;
+get_header();
+?>
 <main class="p-main-sub">
   <div class="p-single">
     <div class="p-single__inner l-inner">

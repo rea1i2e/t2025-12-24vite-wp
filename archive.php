@@ -1,4 +1,7 @@
-<?php get_header(); ?>
+<?php
+defined('ABSPATH') || exit;
+get_header();
+?>
 <main class="p-main-sub">
   <?php get_template_part('components-demo/sub-mv', null, [
     'title_ja' => '制作実績一覧',

@@ -1,3 +1,6 @@
+<?php
+defined('ABSPATH') || exit;
+?>
 <div class="p-scroll-hint-table js-scroll-hint">
   <table class="p-table">
     <thead class="p-table__thead">

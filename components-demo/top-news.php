@@ -1,3 +1,6 @@
+<?php
+defined('ABSPATH') || exit;
+?>
 <section class="p-top-news l-top-news" id="top-news">
   <div class="p-top-news__inner l-inner">
   <div class="p-top-news__heading">

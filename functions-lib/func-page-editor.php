@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 /**
  * 固定ページの編集画面：本文を使わないテンプレートでは本文エディタを非表示にする。
