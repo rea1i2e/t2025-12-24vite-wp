@@ -1,3 +1,4 @@
-# デフォルトのコードオーナー。PR 作成時にレビュー依頼される。
-# 作者＝オーナーのときは GitHub が自分宛てを飛ばすことがある（Dependabot は付く）。
+# 人間の PR 向けコードオーナー。
+# Dependabot の reviewers は廃止済みのため、Dependabot 通知は
+# dependabot.yml の assignees と workflows/dependabot-mention.yml に寄せる。
 * @rea1i2e
