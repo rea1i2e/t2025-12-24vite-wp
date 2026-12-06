@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 /**
  * ローダー専用（機能ロジック・案件設定は `functions-lib/func-*.php` に書く）

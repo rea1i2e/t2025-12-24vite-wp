@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 /**
  * All-in-One WP Migration のエクスポートデータから除外するディレクトリ/ファイルを設定

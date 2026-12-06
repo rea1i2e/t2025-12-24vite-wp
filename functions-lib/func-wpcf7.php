@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 /**
  * Contact Form 7 — フォームテンプレートの autop 無効化

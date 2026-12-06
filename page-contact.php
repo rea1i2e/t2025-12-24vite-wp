@@ -1,4 +1,7 @@
-<?php get_header(); ?>
+<?php
+defined('ABSPATH') || exit;
+get_header();
+?>
 <main class="p-main-sub">
   <?php get_template_part('components/breadcrumb') ?>
   <div class="l-contact p-contact">

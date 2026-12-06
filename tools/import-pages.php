@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 /**
  * pages.json を読み込み、固定ページを一括作成/更新する
  *

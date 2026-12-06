@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 /**
  * マップ埋め込みなど iframe の HTML 断片用、`wp_kses()` 第2引数の許可リスト

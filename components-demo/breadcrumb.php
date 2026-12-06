@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 /**
  * パンくずリスト ※Breadcrumb NavXTの場合
  */

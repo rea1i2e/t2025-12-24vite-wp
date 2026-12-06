@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 $splideFadeImages = [
 	['file' => 'demo/nagasaki1.jpg', 'alt' => '長崎1'],

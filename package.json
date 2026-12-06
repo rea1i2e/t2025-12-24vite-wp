@@ -18,6 +18,7 @@
     "capture:qa:all": "CAPTURE_QA_CONFIG=ai-docs/capture-qa.config.json node scripts/capture-qa-all.mjs",
     "check:unused": "node scripts/check-unused.mjs",
     "check:images": "node scripts/check-images.mjs",
+    "check:conventions": "node scripts/check-conventions.mjs",
     "check:prod-deploy-drift": "node scripts/check-prod-deploy-drift.mjs",
     "test:prod-deploy-drift": "node --test scripts/check-prod-deploy-drift.test.mjs",
     "check:exclude-parity": "node scripts/check-exclude-parity.mjs"

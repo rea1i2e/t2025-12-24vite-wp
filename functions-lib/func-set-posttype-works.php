@@ -8,6 +8,7 @@
  */
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 add_action('init', 'ty_register_post_type_works');
 

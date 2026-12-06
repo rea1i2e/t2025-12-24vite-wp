@@ -21,6 +21,7 @@
  */
 
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 $args = isset($args) && is_array($args) ? $args : [];
 

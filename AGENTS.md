@@ -119,6 +119,12 @@
 - **投稿の管理画面（任意）:** `functions-lib/func-set-posttype-post.php` 冒頭の `TY_POST_LABEL_NAME` / `TY_POST_HIDE_CATEGORY_UI` / `TY_POST_HIDE_TAG_UI`（`functions.php` はローダー専用）— 詳細は architecture「標準投稿 — カテゴリー・タグ UI の非表示」
 - **Sass mixin:** コンポーネント SCSS では **`src/assets/sass/global/mixins/` を先に Read** し、ホバー・省略・reduced-motion 等は `@include` する。Cursor ルール [`.cursor/rules/sass-use-mixins.mdc`](.cursor/rules/sass-use-mixins.mdc)。**`line-clamp` / `text-truncate` は padding なしの子に `@include`**（padding は親）。索引: 静的テンプレ `{型録}/src/demo/demo-document/`、`_text-truncate.scss` 冒頭コメント
 
+## WordPress / PHP — ABSPATH（直実行防止）
+
+テーマの PHP（`scripts/` 除く）は、`declare(strict_types=1);` の**次の行**（空行可）に
+`defined('ABSPATH') || exit;` を置く。declare が無いファイルは先頭付近に同 1 行。
+`declare` より前に置くとサイト全体が止まる。`npm run check:conventions` が検査する。
+
 ---
 
 ## アーキテクチャ概要

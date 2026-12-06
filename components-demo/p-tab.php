@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 $tabs = [
 	['id' => 'tab1-01', 'label' => 'タブ1-1', 'content' => 'タブコンテンツ1-1', 'active' => true],

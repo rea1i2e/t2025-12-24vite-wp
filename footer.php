@@ -1,3 +1,6 @@
+<?php
+defined('ABSPATH') || exit;
+?>
 <footer class="p-footer l-footer">
   <div class="p-footer__inner l-inner">
     <nav class="p-footer__nav" aria-label="フッターナビゲーション">

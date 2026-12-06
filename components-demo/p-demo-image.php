@@ -1,4 +1,7 @@
-<?php declare(strict_types=1); ?>
+<?php
+declare(strict_types=1);
+defined('ABSPATH') || exit;
+?>
 
 <h3>1. loading: eager, fetchpriority: high（FVを想定）</h3>
 <p>遅延読み込みなし・LCP候補</p>

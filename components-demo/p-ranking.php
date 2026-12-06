@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+defined('ABSPATH') || exit;
 
 $ranking_sections = [
   ['id' => 'ranking-weekly',  'label' => '週間', 'range' => 'weekly'],
