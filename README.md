@@ -24,7 +24,7 @@
 | `develop` | `deploy.yml` | テスト FTP（リポジトリ Secrets `FTP_*`） |
 | `main` | `deploy-production.yml` | 本番 FTP（Environment `production` の `PROD_FTP_*`） |
 
-本番はテスト用 `FTP_*` にフォールバックしません。`PROD_FTP_SERVER` / `PROD_FTP_USERNAME` / `PROD_FTP_PASSWORD` / `PROD_FTP_SERVER_DIR` が Environment `production` に揃っていること（Deployment branches は `main` のみ）。値は案件側で登録し、リポ・チャットに書かない。`env.deploy.example` と `scripts/setup-secrets.sh` が項目の正本。
+本番はテスト用 `FTP_*` にフォールバックしません。`PROD_FTP_*` が無いテンプレ本体・本番自動デプロイ未設定の案件では、本番 workflow は失敗せずスキップして緑になる。本番線を使う案件では `PROD_FTP_SERVER` / `PROD_FTP_USERNAME` / `PROD_FTP_PASSWORD` / `PROD_FTP_SERVER_DIR` を Environment `production` に揃える（Deployment branches は `main` のみ）。値は案件側で登録し、リポ・チャットに書かない。`env.deploy.example` と `scripts/setup-secrets.sh` が項目の正本。
 
 本番直書きガード: 転送前に `scripts/check-prod-deploy-drift.mjs` が前回成功時の `.prod-deploy-baseline.json` と本番実体を照合。初回は `workflow_dispatch` の `bootstrap_baseline`（テーマは上げず基準だけ置く）。ローカル検証は `npm run test:prod-deploy-drift`。
 
