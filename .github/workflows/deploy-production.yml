@@ -3,6 +3,8 @@ name: Deploy to production FTP
 # WordPress テーマの本番デプロイ（main → 本番 FTP）。
 # テスト線は deploy.yml（develop → テスト FTP）。develop／main 分離。
 # Environment production の PROD_FTP_* だけを使う（リポジトリ FTP_* へはフォールバックしない）。
+# PROD_FTP_* 未登録（テンプレ本体・本番自動デプロイ未設定の案件）は失敗させずスキップして緑を保つ
+# （テスト線 deploy.yml の FTP_SERVER 空スキップと同型）。
 # 参照: SATOPO / t2026-08-06wp の deploy-production.yml（本番直書きガード）
 
 on:
@@ -138,29 +140,40 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Require production FTP secrets
+      # Secrets 未登録では失敗させずスキップ（テンプレ／本番線未使用の案件の赤メールを防ぐ）。
+      - name: Gate on production FTP secrets
+        id: prod_ftp
         run: |
           if [ -z "$PROD_FTP_SERVER" ] || [ -z "$PROD_FTP_USERNAME" ] || [ -z "$PROD_FTP_PASSWORD" ] || [ -z "$PROD_FTP_SERVER_DIR" ]; then
-            echo "Environment production の PROD_FTP_SERVER / PROD_FTP_USERNAME / PROD_FTP_PASSWORD / PROD_FTP_SERVER_DIR が揃っていません。テスト用 FTP_* にはフォールバックしません。"
-            exit 1
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## 本番デプロイをスキップ"
+              echo ""
+              echo "Environment production の PROD_FTP_SERVER / PROD_FTP_USERNAME / PROD_FTP_PASSWORD / PROD_FTP_SERVER_DIR が揃っていないため、ビルドと本番 FTP は行いません（テンプレ／本番自動デプロイ未設定の案件向け）。テスト用 FTP_* にはフォールバックしません。"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Setup Node.js
+        if: steps.prod_ftp.outputs.ready == 'true'
         uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
+        if: steps.prod_ftp.outputs.ready == 'true'
         run: npm ci
 
       - name: Build project
         id: build_project
+        if: steps.prod_ftp.outputs.ready == 'true'
         run: npm run build
 
       - name: Bootstrap production deploy baseline
         id: bootstrap
-        if: github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline
+        if: steps.prod_ftp.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline
         env:
           FTP_EXCLUDE: ${{ env.FTP_EXCLUDE }}
         run: |
@@ -173,7 +186,7 @@ jobs:
 
       - name: Check production has not drifted from last deploy
         id: drift_check
-        if: success() && !(github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline)
+        if: steps.prod_ftp.outputs.ready == 'true' && success() && !(github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline)
         env:
           FTP_EXCLUDE: ${{ env.FTP_EXCLUDE }}
         run: |
@@ -186,7 +199,7 @@ jobs:
 
       - name: Deploy theme via FTP
         id: deploy_main
-        if: success() && !(github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline)
+        if: steps.prod_ftp.outputs.ready == 'true' && success() && !(github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline)
         continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
@@ -218,7 +231,7 @@ jobs:
           exclude: ${{ env.FTP_EXCLUDE }}
 
       - name: Fail if deploy did not succeed
-        if: always() && steps.build_project.outcome == 'success' && steps.drift_check.outcome == 'success' && !(github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline)
+        if: always() && steps.prod_ftp.outputs.ready == 'true' && steps.build_project.outcome == 'success' && steps.drift_check.outcome == 'success' && !(github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline)
         run: |
           if [ "${{ steps.deploy_main.outcome }}" = "success" ]; then
             exit 0
@@ -231,7 +244,8 @@ jobs:
 
       - name: Update production deploy baseline
         if: >-
-          success()
+          steps.prod_ftp.outputs.ready == 'true'
+          && success()
           && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
           && !(github.event_name == 'workflow_dispatch' && inputs.bootstrap_baseline)
         env:
@@ -245,7 +259,7 @@ jobs:
             --ftp-server-dir "$PROD_FTP_SERVER_DIR"
 
       - name: Summary
-        if: always()
+        if: always() && steps.prod_ftp.outputs.ready == 'true'
         run: |
           mode="upload"
           theme_upload="実施"
@@ -273,7 +287,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Discord 通知（成功）
-        if: success() && env.DISCORD_WEBHOOK != ''
+        if: success() && steps.prod_ftp.outputs.ready == 'true' && env.DISCORD_WEBHOOK != ''
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
